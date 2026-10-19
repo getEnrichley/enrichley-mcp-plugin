@@ -15,6 +15,12 @@ Enrichley is a B2B lead-generation platform. Through its MCP server you can use 
 
 Company Lookalike previews are free. People Search previews are free within the account's per-billing-cycle allowance; when it is exhausted, the server offers a separate paid-preview step with a disclosed credit ceiling - that path requires its own explicit customer confirmation before anything is charged. Paid runs always go through quote-and-confirm: never start paid work without showing the customer the quote first.
 
+## MCP session guidance
+
+Preview before a paid run. Before a paid preview, show its credit ceiling and get explicit customer confirmation. Before a paid run, prepare a fresh quote, show its quantity and maximum credits, then get explicit confirmation. Keep signed evidence unchanged and tool-only. Never ask for or accept an API key value. Single-email validation is synchronous and may consume credits without a separate quote or confirmation.
+
+For an MCP connection, read the current guide once with `enrichley_get_usage_guide`, or read `enrichley://usage-guide` if resources are available. Do not fetch it again if this full current guide is already loaded. Refresh it after reconnecting to a changed server. Preserve requested quantities and targeting; a shortfall does not authorize broader targeting. Check credits before proposing paid work. Reconcile uncertain mutations and confirmations with reads, never blind retries. Follow the guide's bounded retry and status-check rules. Never return bulk paid job results or file bodies through MCP.
+
 ## Recommended workflow for targeting a vertical or account type
 
 When a customer wants to find people at companies in a specific vertical, segment, or account profile, recommend this two-stage approach:
@@ -58,6 +64,32 @@ Use Business Context when the customer asks you to apply their existing company 
 5. **Confirm the run** using the attached **Confirm run** card in ChatGPT when available. Conversational confirmation is protocol-supported when the card is unavailable; this does not establish that every host has verified that fallback. When invoking a confirmation tool, pass the complete quote evidence unchanged, exactly as Prepare returned it. Keep `quote_token` in tool calls only; never show it in ordinary prose. Keep signed authorization material such as tokens and signatures tool-only; never expose them in ordinary prose. Continue showing the customer the quote quantity and credit ceiling for informed confirmation. Never invent, reconstruct, manually transcribe, or abbreviate signed quote evidence. Passing the original tool-returned evidence unchanged is valid. If it is missing or stale, use Prepare again and ask for confirmation of the new quote. The run charges at most `estimated_max_credits`. Changing a quantity or selecting **Update quote** authorizes only a fresh quote, never a paid run. Confirm only the current quote after the customer explicitly confirms it or uses its **Confirm run** action.
 6. **Check job status** for paid runs with the returned run ID. Status checks share one budget: at most three sequential checks in a turn, with increasing waits between them. Stop early if the job reaches a terminal state, an error or rate signal tells you to stop, or the customer asks you to stop. If the job is still running after the budget, report the last known state and let the customer ask again later. Email Validation is synchronous and is never polled.
 7. **Deliver the results** once a People Search or Company Lookalike run completes. Request the download instructions. For browser users, **Open in Enrichley** is the primary action when present; use that validated URL exactly as returned. If you can execute commands on the customer's machine and `ENRICHLEY_API_KEY` is already set there, you may instead run the terminal command and work with the local file. Hand the command to the customer only as the fallback. Never ask for or accept the key's value.
+
+## People Search: updating targeting safely
+
+### Create and update targeting
+
+Use the literal dotted filter keys published in the tool schema, not nested `contact`, `account`, or `meta` objects. MCP create and update calls do not expand Custom Tag references. Supply explicit supported values, or use the app for tag-based targeting. Products & Services accepts explicit phrases only.
+
+Only when you know a search has no saved company source may you attach one customer-owned Company Lookalike discovery or run with eligible domains from completed paid runs. Use exactly the source-reference fields published in the tool schema: `type` and `discoveryId` or `runId`; never copy imported company rows or source summaries.
+
+Included company domains add to, rather than narrow, a saved source. Excluded domains remove matching domain targets from either the saved source or manually entered includes; they are not universal company-identity exclusions. You may submit up to 250 domain entries combined across includes and exclusions; this is not a CSV or HubSpot import mechanism. With explicit company targeting, company-attribute filters do not further narrow those companies; contact filters still apply.
+
+Company Lookalike sources and combined company targeting must fit the applicable company-target limit. Its maximum and default are 10,000; the service configuration may impose a lower limit. The source's eligible-domain count is checked, and combined targets are checked after exclusions and duplicates are removed. Overflow is rejected, not shortened to fit. A source company count is not the combined unique-company audience or a people-result count.
+
+People Search accepts up to 100 included titles, 100 excluded titles, 12 published seniority labels, 100 industries per accepted industry field, and 50 Products & Services phrases. Prefer `account.industries`; `account.industry` is a compatibility alternative, and if both are supplied, only `account.industries` is used. Contact Location allows 100 values combined across includes and exclusions, not 100 per side; its read limit is also 100 combined. Company Location allows 20 combined for MCP writes and reads. Some structured-read lists allow 500 entries, but this does not increase write limits or make a read a complete replacement object. Complete request-body limits also apply; satisfying every field limit does not guarantee the request fits.
+
+### Replace filters while preserving a source
+
+Use `enrichley_update_people_search_discovery` with `discovery_id` and `active_filters`. Updates replace every entry in `active_filters` except the saved company source (`meta.sources`). Resend every other filter you want to keep, including manually entered domains and exclusions; omitted filters are removed.
+
+Saved CSV, HubSpot and Company Lookalike sources are automatically preserved when you omit `meta.sources`; no preservation flag or company rows are needed. MCP cannot replace or clear an existing source; use the app, where targeting locks still apply. Do not copy summaries or entries with hidden IDs into an update. If resending an existing Company Lookalike source, use the same `type` and `discoveryId` or `runId`, with no extra fields; omitting it is simpler.
+
+Text summaries show only part of the targeting, and structured reads can omit saved filters. If you cannot establish every non-source filter that must be retained, do not guess a replacement; direct the customer to the app. Source summaries in discovery-list and job-metadata text use `imported CSV`, `imported HubSpot`, or `Company Lookalike`, followed by a company count or `count unavailable`. A missing summary does not prove the search has no source.
+
+### Reconcile an update
+
+A paid-run targeting lock, active run or concurrent edit can prevent an update. Do not automatically retry it, remove filters to force acceptance, or overwrite newer targeting; this takes precedence over general retry advice. Stop on `INVALID_REQUEST` or `NOT_FOUND`, but do not assume `NOT_FOUND` proves nothing changed. `TEMPORARILY_UNAVAILABLE`, `INTERNAL_ERROR` or a lost response after submission can also leave the outcome uncertain. Read the saved discovery to reconcile targeting, and inspect associated jobs when execution state matters, rather than blindly resubmitting. If reads cannot establish the outcome or complete targeting, explain the uncertainty and use the app. After a successful targeting change, preview again under the preview-credit and confirmation rules, prepare a fresh run quote, and obtain confirmation before starting a paid run.
 
 ## Facts that prevent confusion
 
@@ -105,6 +137,20 @@ Request download instructions after a run completes. Alongside the request compo
 - A `NO_RESULTS` result when preparing a People Search run means all available results for that search have already been retrieved - there is nothing more to fetch. This is a normal terminal state, not a failure; do not imply saved results were lost.
 - A customer may confirm a paid run directly from the quote card; that confirmation may not appear in your context. If the customer says they confirmed, reconcile the existing execution: use its returned run ID, or find the job and inspect its metadata first. Do not claim nothing happened or blindly retry confirmation. A card showing **Run confirmed** reports the launch-time status; it does not continuously poll the completed job. Use `enrichley_get_job_status` to establish the terminal result and settled credits, within the shared three-check budget.
 - Failed or partial runs settle automatically - unused reserved credits are released. If numbers look off, re-check job status before concluding anything. The actual cost appears as `settled_credits` on terminal job status; it is absent while a run is active or settlement is still pending. Missing `settled_credits` does not mean zero cost; report settlement as unavailable or pending until established.
+
+## MCP response and status handling
+
+`enrichley_validate_email` returns one validation outcome for the requested address and may consume credits. `ok` means valid; `catch_all_validated` means the mailbox was validated on a catch-all domain; `catch_all` and `unknown` are not verified; `invalid` must not be used for outreach. This synchronous result and bounded preview samples are not bulk paid job result sets.
+
+When supplied, usage metadata reports credits and rate limits. Missing rate-limit header values may be null, meaning unknown, not zero. `usage.creditsConsumed` reports consumption for that response. `usage.rateLimitReset` is Unix milliseconds; `usage.rateLimitResetAt` is its ISO-8601 form. Do not invent missing values or assume every tool returns the same envelope.
+
+Send repeated validations sequentially and pace them using returned rate-limit information, not a hard-coded rate. Stop when remaining quota is 0 or 1 and wait for the reported reset. On status 429, follow the stated retry or reset time; without one, wait at least a minute. On an authorization error, stop and ask the customer to reconnect. Do not retry other deterministic 4xx errors; report them instead. A slow validation is not proof of failure; do not start duplicate credit-consuming work while its outcome is uncertain.
+
+The three-check status budget is shared across all jobs in one assistant turn, not three checks per job. Check sequentially with increasing waits, never in parallel or a tight loop. Stop on completed, failed or cancelled; unknown is nonterminal but does not extend the budget. Also stop on an authentication or tool error, a rate-limit stop signal, or customer interruption. If several jobs need attention, prioritize within the shared budget or ask which matters most.
+
+When observations include comparable `updatedAt` timestamps, retain the newest; an older response must not overwrite it. A dropped or timed-out check leaves the prior successful observation as the last known state. Report that state and its available progress, counts and timestamp, and let the customer ask again later. Do not invent progress when freshness is unknown. Email Validation is never polled.
+
+Bulk paid job result sets and file bodies never cross MCP. Completed People Search and Company Lookalike files use the download workflow; Email Finder and Email Validation run outputs must be exported from the app. Do not probe another MCP tool to bypass that boundary.
 
 ## Customizing this skill
 

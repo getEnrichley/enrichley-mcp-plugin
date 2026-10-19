@@ -77,6 +77,8 @@ https://mcp.enrichley.io/mcp
 
 ## Release status
 
+Version `0.1.12` updates the `using-enrichley` guidance for People Search filter replacement, saved company sources, targeting limits, and MCP sessions. The public contract is now 28 tools, adding the read-only `enrichley_get_usage_guide` tool in the Guidance group; it returns static guidance without customer data, backend requests, or credit use. Fresh host verification is pending.
+
 Version `0.1.11` updates only the registered app mapping. The public contract remains 27 tools; no endpoint, schema, skill, billing, authentication flow, or runtime behavior changed. Fresh installed-package verification remains pending until after publication.
 
 Version `0.1.9` received Claude Code and Claude web/Cowork installation and catalog verification on 2026-09-01. That check did not execute tools or paid runs. See the [release ledger](docs/release-ledger.md) for scoped compatibility outcomes.

@@ -30,16 +30,17 @@ const expectedTools = [
   "enrichley_run_company_lookalike",
   "enrichley_prepare_email_finder_run",
   "enrichley_run_email_finder",
+  "enrichley_get_usage_guide",
 ];
 
 const validContract = {
   schemaVersion: 1,
-  contractVersion: "1.1.0",
+  contractVersion: "1.2.0",
   packageName: "enrichley",
   appId: "asdk_app_fixture",
   serverName: "io.enrichley/enrichley",
   endpoint: "https://mcp.enrichley.io/mcp",
-  toolCount: 27,
+  toolCount: 28,
   groups: [
     { name: "Account", count: 1 },
     { name: "Jobs and downloads", count: 5 },
@@ -48,6 +49,7 @@ const validContract = {
     { name: "Email Finder", count: 2 },
     { name: "Email Validation", count: 1 },
     { name: "Business Context", count: 2 },
+    { name: "Guidance", count: 1 },
   ],
   tools: expectedTools,
 };
@@ -63,7 +65,51 @@ const expectRule = (ruleId, mutate, skillText = validSkill) => {
   );
 };
 
-assert.deepEqual(findPublicContractRuleIds(validContract, validSkill), []);
+assert.deepEqual(findPublicContractRuleIds(validContract, validSkill), [], "exact 28-tool contract accepted");
+
+const expectRules = (name, ruleIds, mutate) => {
+  const candidate = clone(validContract);
+  mutate(candidate);
+  assert.deepEqual(findPublicContractRuleIds(candidate, validSkill), ruleIds, name);
+  console.log(`public-contract fixture: ${name}: OK`);
+};
+
+expectRules("stale 27-tool contract rejected", [
+  "contract-version",
+  "contract-tool-count",
+  "contract-tool-set",
+  "contract-tool-order",
+  "contract-group-counts",
+], (candidate) => {
+  candidate.contractVersion = "1.1.0";
+  candidate.toolCount = 27;
+  candidate.tools.pop();
+  candidate.groups.pop();
+});
+expectRules("extra tool rejected", [
+  "contract-tool-count",
+  "contract-tool-set",
+  "contract-tool-order",
+], (candidate) => {
+  candidate.tools.push("enrichley_unknown_public_tool");
+  candidate.toolCount = 29;
+});
+expectRules("guide reordered rejected", ["contract-tool-order"], (candidate) => {
+  candidate.tools.unshift(candidate.tools.pop());
+});
+expectRules("Guidance group reordered rejected", ["contract-group-counts"], (candidate) => {
+  candidate.groups.unshift(candidate.groups.pop());
+});
+for (const [name, facts] of [
+  ["proxied guide rejected", { proxied: true }],
+  ["paid guide rejected", { creditsConsumed: 1 }],
+  ["writable guide rejected", { readOnlyHint: false }],
+  ["dynamic guide rejected", { static: false }],
+]) {
+  expectRules(name, ["contract-shape", "contract-tool-set", "contract-tool-order"], (candidate) => {
+    candidate.tools[27] = { name: "enrichley_get_usage_guide", ...facts };
+  });
+}
 
 expectRule("contract-shape", (candidate) => {
   candidate.notes = "public note";
@@ -84,7 +130,7 @@ expectRule("contract-endpoint", (candidate) => {
   candidate.endpoint = "https://example.invalid/mcp";
 });
 expectRule("contract-tool-count", (candidate) => {
-  candidate.toolCount = 26;
+  candidate.toolCount = 27;
 });
 expectRule("contract-tool-duplicate", (candidate) => {
   candidate.tools[26] = candidate.tools[25];
@@ -94,11 +140,7 @@ expectRule("contract-tool-order", (candidate) => {
 });
 expectRule("contract-tool-set", (candidate) => {
   candidate.tools.splice(12, 1);
-  candidate.toolCount = 26;
-});
-expectRule("contract-tool-set", (candidate) => {
-  candidate.tools.push("enrichley_unknown_public_tool");
-  candidate.toolCount = 28;
+  candidate.toolCount = 27;
 });
 expectRule("contract-group-counts", (candidate) => {
   candidate.groups[2].count = 8;
@@ -123,8 +165,6 @@ assert.match(publicSkill, /customer explicitly confirms/i);
 assert.match(publicSkill, /never show it in ordinary prose/i);
 assert.match(publicSkill, /Never ask for or accept the key's value/i);
 
-console.log("check-public-contract tests: OK");
-
 // Registration consistency is derived from the package mapping, not a pinned ID.
 for (const id of ["asdk_app_fixture", "asdk_app_replacement"]) {
   const candidate = { ...validContract, appId: id };
@@ -135,3 +175,5 @@ for (const id of ["asdk_app_fixture", "asdk_app_replacement"]) {
 for (const app of [null, {}, { apps: {} }, { apps: { enrichley: { id: 1 } } }]) {
   assert.deepEqual(findAppMappingRuleIds(validContract, app), ["contract-app-id"]);
 }
+
+console.log("check-public-contract tests: OK");

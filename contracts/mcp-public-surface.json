@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "contractVersion": "1.1.0",
+  "contractVersion": "1.2.0",
   "packageName": "enrichley",
   "appId": "asdk_app_6a9ed44d61f081918404a85352cdff2d",
   "serverName": "io.enrichley/enrichley",
   "endpoint": "https://mcp.enrichley.io/mcp",
-  "toolCount": 27,
+  "toolCount": 28,
   "groups": [
     { "name": "Account", "count": 1 },
     { "name": "Jobs and downloads", "count": 5 },
@@ -13,7 +13,8 @@
     { "name": "Company Lookalike", "count": 9 },
     { "name": "Email Finder", "count": 2 },
     { "name": "Email Validation", "count": 1 },
-    { "name": "Business Context", "count": 2 }
+    { "name": "Business Context", "count": 2 },
+    { "name": "Guidance", "count": 1 }
   ],
   "tools": [
     "enrichley_get_account_status",
@@ -42,6 +43,7 @@
     "enrichley_prepare_company_lookalike_run",
     "enrichley_run_company_lookalike",
     "enrichley_prepare_email_finder_run",
-    "enrichley_run_email_finder"
+    "enrichley_run_email_finder",
+    "enrichley_get_usage_guide"
   ]
 }

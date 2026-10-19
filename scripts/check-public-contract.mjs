@@ -4,11 +4,11 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const expectedFacts = Object.freeze({
   schemaVersion: 1,
-  contractVersion: "1.1.0",
+  contractVersion: "1.2.0",
   packageName: "enrichley",
   serverName: "io.enrichley/enrichley",
   endpoint: "https://mcp.enrichley.io/mcp",
-  toolCount: 27,
+  toolCount: 28,
 });
 
 const expectedGroups = Object.freeze([
@@ -19,6 +19,7 @@ const expectedGroups = Object.freeze([
   Object.freeze({ name: "Email Finder", count: 2 }),
   Object.freeze({ name: "Email Validation", count: 1 }),
   Object.freeze({ name: "Business Context", count: 2 }),
+  Object.freeze({ name: "Guidance", count: 1 }),
 ]);
 
 const expectedTools = Object.freeze([
@@ -49,6 +50,7 @@ const expectedTools = Object.freeze([
   "enrichley_run_company_lookalike",
   "enrichley_prepare_email_finder_run",
   "enrichley_run_email_finder",
+  "enrichley_get_usage_guide",
 ]);
 
 const topLevelKeys = Object.freeze([

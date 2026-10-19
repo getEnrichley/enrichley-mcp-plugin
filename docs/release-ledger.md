@@ -10,6 +10,15 @@ This ledger records only public package and compatibility facts. Infrastructure 
 4. Do not record credentials, user or account identifiers, infrastructure topology, private repository names, deployment identifiers, or non-public source revisions.
 5. A host is marked verified only after a fresh conversation loads exactly one production Enrichley connector and the expected skill version.
 
+## 0.1.12 — Current MCP guidance
+
+Status: **local package candidate; fresh host verification pending**.
+
+- Updates the `using-enrichley` skill with People Search filter-replacement, saved-source, targeting-limit, and uncertain-update reconciliation guidance, plus MCP session and response/status handling.
+- Public contract: `1.2.0`, schema version `1`, 28 tools. The new `enrichley_get_usage_guide` tool is last in the catalog, in the final Guidance group.
+- The guide tool is read-only and returns static guidance without customer data, backend requests, or credit use. Existing tool order, the production endpoint, and the registered app mapping are unchanged.
+- Hosts targeted: Claude, ChatGPT, and Codex. Fresh host verification is pending; no installed-package, conversational, or paid-execution verification is claimed for this candidate.
+
 ## 0.1.11 — App mapping
 
 Status: **app-mapping-only package release; fresh installed-package verification pending**.
