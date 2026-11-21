@@ -8,7 +8,7 @@ assert.equal(isReleasePayloadPath(".agents/plugins/marketplace.json"), true);
 assert.equal(isReleasePayloadPath(".app.json"), true);
 assert.equal(isReleasePayloadPath(".mcp.json"), true);
 assert.equal(isReleasePayloadPath("server.json"), true);
-assert.equal(isReleasePayloadPath("assets/enrichley.png"), true);
+assert.equal(isReleasePayloadPath("assets/example-logo.png"), true);
 assert.equal(isReleasePayloadPath("README.md"), false);
 assert.equal(isReleasePayloadPath("docs/release-ledger.md"), false);
 

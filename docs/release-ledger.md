@@ -10,6 +10,14 @@ This ledger records only public package and compatibility facts. Infrastructure 
 4. Do not record credentials, user or account identifiers, infrastructure topology, private repository names, deployment identifiers, or non-public source revisions.
 5. A host is marked verified only after a fresh conversation loads exactly one production Enrichley connector and the expected skill version.
 
+## 0.1.14 — Claude manifest listing fields
+
+Status: **local package candidate; fresh host verification pending**.
+
+- Removes the directory-listing fields `icon` and `privacyPolicyUrl` from `.claude-plugin/plugin.json`. Claude Code ignores both at load time; the plugin directory listing carries the icon and privacy policy instead. The OpenAI manifest is unchanged apart from the version.
+- No skill, tool, endpoint, schema, billing, authentication, or runtime change. Public contract: `1.2.0`, schema version `1`, 29 tools.
+- Hosts targeted: Claude, ChatGPT, and Codex. Fresh host verification is pending.
+
 ## 0.1.13 — Company Lookalike paid previews
 
 Status: **local package candidate; fresh host verification pending**.
