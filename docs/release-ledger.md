@@ -10,6 +10,15 @@ This ledger records only public package and compatibility facts. Infrastructure 
 4. Do not record credentials, user or account identifiers, infrastructure topology, private repository names, deployment identifiers, or non-public source revisions.
 5. A host is marked verified only after a fresh conversation loads exactly one production Enrichley connector and the expected skill version.
 
+## 0.1.13 — Company Lookalike paid previews
+
+Status: **local package candidate; fresh host verification pending**.
+
+- Updates the `using-enrichley` skill for the Company Lookalike preview allowance (25 per rolling 24 hours, 100 per billing cycle), paid-preview confirmation, preview error and refund handling, and preview sample limits.
+- Public contract: `1.2.0`, schema version `1`, 29 tools. `enrichley_confirm_paid_company_lookalike_preview` follows `enrichley_confirm_paid_people_search_preview` in the Company Lookalike group, which now has 10 tools.
+- The confirm tool spends credits only after explicit customer confirmation of the disclosed ceiling; unused credits are refunded. The production endpoint and registered app mapping are unchanged.
+- Hosts targeted: Claude, ChatGPT, and Codex. Fresh host verification is pending; no installed-package, conversational, or paid-execution verification is claimed for this candidate.
+
 ## 0.1.12 — Current MCP guidance
 
 Status: **local package candidate; fresh host verification pending**.

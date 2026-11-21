@@ -77,6 +77,8 @@ https://mcp.enrichley.io/mcp
 
 ## Release status
 
+Version `0.1.13` updates the `using-enrichley` guidance for the Company Lookalike preview allowance, paid previews, error handling, and preview samples. The public contract is now 29 tools, adding `enrichley_confirm_paid_company_lookalike_preview` in the Company Lookalike group; it runs a paid preview only after the customer explicitly confirms the disclosed credit ceiling. Fresh host verification is pending.
+
 Version `0.1.12` updates the `using-enrichley` guidance for People Search filter replacement, saved company sources, targeting limits, and MCP sessions. The public contract is now 28 tools, adding the read-only `enrichley_get_usage_guide` tool in the Guidance group; it returns static guidance without customer data, backend requests, or credit use. Fresh host verification is pending.
 
 Version `0.1.11` updates only the registered app mapping. The public contract remains 27 tools; no endpoint, schema, skill, billing, authentication flow, or runtime behavior changed. Fresh installed-package verification remains pending until after publication.
@@ -85,7 +87,7 @@ Version `0.1.9` received Claude Code and Claude web/Cowork installation and cata
 
 ## Pricing and account
 
-Company Lookalike previews are free; People Search previews are free within your plan's monthly allowance. Paid runs consume Enrichley credits and always show a quote before anything is charged. Plans and limits: https://enrichley.io
+Company Lookalike previews are free up to 25 per rolling 24 hours and 100 per billing cycle; after that, a paid preview needs your explicit confirmation of its credit ceiling. People Search previews are free within your plan's monthly allowance. Paid runs consume Enrichley credits and always show a quote before anything is charged. Plans and limits: https://enrichley.io
 
 ## Support
 

@@ -8,14 +8,14 @@ const expectedFacts = Object.freeze({
   packageName: "enrichley",
   serverName: "io.enrichley/enrichley",
   endpoint: "https://mcp.enrichley.io/mcp",
-  toolCount: 28,
+  toolCount: 29,
 });
 
 const expectedGroups = Object.freeze([
   Object.freeze({ name: "Account", count: 1 }),
   Object.freeze({ name: "Jobs and downloads", count: 5 }),
   Object.freeze({ name: "People Search", count: 7 }),
-  Object.freeze({ name: "Company Lookalike", count: 9 }),
+  Object.freeze({ name: "Company Lookalike", count: 10 }),
   Object.freeze({ name: "Email Finder", count: 2 }),
   Object.freeze({ name: "Email Validation", count: 1 }),
   Object.freeze({ name: "Business Context", count: 2 }),
@@ -44,6 +44,7 @@ const expectedTools = Object.freeze([
   "enrichley_preview_people_search",
   "enrichley_preview_company_lookalike",
   "enrichley_confirm_paid_people_search_preview",
+  "enrichley_confirm_paid_company_lookalike_preview",
   "enrichley_prepare_people_search_run",
   "enrichley_run_people_search",
   "enrichley_prepare_company_lookalike_run",

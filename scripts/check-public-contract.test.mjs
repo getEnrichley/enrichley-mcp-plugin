@@ -24,6 +24,7 @@ const expectedTools = [
   "enrichley_preview_people_search",
   "enrichley_preview_company_lookalike",
   "enrichley_confirm_paid_people_search_preview",
+  "enrichley_confirm_paid_company_lookalike_preview",
   "enrichley_prepare_people_search_run",
   "enrichley_run_people_search",
   "enrichley_prepare_company_lookalike_run",
@@ -40,12 +41,12 @@ const validContract = {
   appId: "asdk_app_fixture",
   serverName: "io.enrichley/enrichley",
   endpoint: "https://mcp.enrichley.io/mcp",
-  toolCount: 28,
+  toolCount: 29,
   groups: [
     { name: "Account", count: 1 },
     { name: "Jobs and downloads", count: 5 },
     { name: "People Search", count: 7 },
-    { name: "Company Lookalike", count: 9 },
+    { name: "Company Lookalike", count: 10 },
     { name: "Email Finder", count: 2 },
     { name: "Email Validation", count: 1 },
     { name: "Business Context", count: 2 },
@@ -65,7 +66,7 @@ const expectRule = (ruleId, mutate, skillText = validSkill) => {
   );
 };
 
-assert.deepEqual(findPublicContractRuleIds(validContract, validSkill), [], "exact 28-tool contract accepted");
+assert.deepEqual(findPublicContractRuleIds(validContract, validSkill), [], "exact 29-tool contract accepted");
 
 const expectRules = (name, ruleIds, mutate) => {
   const candidate = clone(validContract);
@@ -74,17 +75,15 @@ const expectRules = (name, ruleIds, mutate) => {
   console.log(`public-contract fixture: ${name}: OK`);
 };
 
-expectRules("stale 27-tool contract rejected", [
-  "contract-version",
+expectRules("stale 28-tool contract rejected", [
   "contract-tool-count",
   "contract-tool-set",
   "contract-tool-order",
   "contract-group-counts",
 ], (candidate) => {
-  candidate.contractVersion = "1.1.0";
-  candidate.toolCount = 27;
-  candidate.tools.pop();
-  candidate.groups.pop();
+  candidate.toolCount = 28;
+  candidate.tools = candidate.tools.filter((tool) => tool !== "enrichley_confirm_paid_company_lookalike_preview");
+  candidate.groups[3].count = 9;
 });
 expectRules("extra tool rejected", [
   "contract-tool-count",
@@ -92,7 +91,7 @@ expectRules("extra tool rejected", [
   "contract-tool-order",
 ], (candidate) => {
   candidate.tools.push("enrichley_unknown_public_tool");
-  candidate.toolCount = 29;
+  candidate.toolCount = 30;
 });
 expectRules("guide reordered rejected", ["contract-tool-order"], (candidate) => {
   candidate.tools.unshift(candidate.tools.pop());
@@ -107,7 +106,7 @@ for (const [name, facts] of [
   ["dynamic guide rejected", { static: false }],
 ]) {
   expectRules(name, ["contract-shape", "contract-tool-set", "contract-tool-order"], (candidate) => {
-    candidate.tools[27] = { name: "enrichley_get_usage_guide", ...facts };
+    candidate.tools[candidate.tools.length - 1] = { name: "enrichley_get_usage_guide", ...facts };
   });
 }
 
@@ -130,7 +129,7 @@ expectRule("contract-endpoint", (candidate) => {
   candidate.endpoint = "https://example.invalid/mcp";
 });
 expectRule("contract-tool-count", (candidate) => {
-  candidate.toolCount = 27;
+  candidate.toolCount = 28;
 });
 expectRule("contract-tool-duplicate", (candidate) => {
   candidate.tools[26] = candidate.tools[25];
@@ -140,7 +139,7 @@ expectRule("contract-tool-order", (candidate) => {
 });
 expectRule("contract-tool-set", (candidate) => {
   candidate.tools.splice(12, 1);
-  candidate.toolCount = 27;
+  candidate.toolCount = 28;
 });
 expectRule("contract-group-counts", (candidate) => {
   candidate.groups[2].count = 8;
