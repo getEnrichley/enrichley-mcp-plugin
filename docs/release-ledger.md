@@ -10,6 +10,15 @@ This ledger records only public package and compatibility facts. Infrastructure 
 4. Do not record credentials, user or account identifiers, infrastructure topology, private repository names, deployment identifiers, or non-public source revisions.
 5. A host is marked verified only after a fresh conversation loads exactly one production Enrichley connector and the expected skill version.
 
+## 0.1.15 — Directory review wording and manifest listing fields
+
+Status: **local package candidate; fresh host verification pending**.
+
+- Restores `icon` and `privacyPolicyUrl` in `.claude-plugin/plugin.json`.
+- Updates `skills/using-enrichley/SKILL.md`: quote objects, including `quote_token`, are passed unchanged to the run tool and their raw signed values need not be shown; the usage guide is an optional reference rather than a required first read; result downloads are presented as a command for the customer to run in their own terminal, and the agent does not run it.
+- No tool, endpoint, schema, billing, or authentication change. Public contract: `1.2.0`, schema version `1`, 29 tools.
+- Hosts targeted: Claude, ChatGPT, and Codex. Fresh host verification is pending.
+
 ## 0.1.14 — Claude manifest listing fields
 
 Status: **local package candidate; fresh host verification pending**.

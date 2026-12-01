@@ -95,8 +95,8 @@ const requiredSkillReferences = Object.freeze([
 const spendSafetyPatterns = Object.freeze([
   /prepare a run quote/i,
   /customer explicitly confirms/i,
-  /never show it in ordinary prose/i,
-  /Never ask for or accept the key's value/i,
+  /pass the complete quote evidence unchanged/i,
+  /Never ask for or accept an API key value/i,
 ]);
 
 const isPlainObject = (value) =>

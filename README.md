@@ -77,6 +77,8 @@ https://mcp.enrichley.io/mcp
 
 ## Release status
 
+Version `0.1.15` restores the `icon` and `privacyPolicyUrl` fields in the Claude plugin manifest and updates the `using-enrichley` skill: quote objects are passed unchanged and their raw signed values need not be shown, the usage guide is an optional reference, and result downloads are presented as a command for the customer to run in their own terminal.
+
 Version `0.1.14` removes the directory-listing `icon` and `privacyPolicyUrl` fields from the Claude plugin manifest; the directory listing provides them. No skill, tool, or runtime behavior changed.
 
 Version `0.1.13` updates the `using-enrichley` guidance for the Company Lookalike preview allowance, paid previews, error handling, and preview samples. The public contract is now 29 tools, adding `enrichley_confirm_paid_company_lookalike_preview` in the Company Lookalike group; it runs a paid preview only after the customer explicitly confirms the disclosed credit ceiling. Fresh host verification is pending.

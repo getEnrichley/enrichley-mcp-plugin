@@ -161,8 +161,8 @@ for (const lookupTool of [
 }
 assert.match(publicSkill, /prepare a run quote/i);
 assert.match(publicSkill, /customer explicitly confirms/i);
-assert.match(publicSkill, /never show it in ordinary prose/i);
-assert.match(publicSkill, /Never ask for or accept the key's value/i);
+assert.match(publicSkill, /pass the complete quote evidence unchanged/i);
+assert.match(publicSkill, /Never ask for or accept an API key value/i);
 
 // Registration consistency is derived from the package mapping, not a pinned ID.
 for (const id of ["asdk_app_fixture", "asdk_app_replacement"]) {

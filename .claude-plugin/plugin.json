@@ -1,6 +1,6 @@
 {
   "name": "enrichley",
-  "version": "0.1.14",
+  "version": "0.1.15",
   "description": "Use Business Context and find or enrich B2B leads with People Search, Company Lookalike, Email Finder, and Email Validation.",
   "author": {
     "name": "Enrichley",
@@ -8,8 +8,10 @@
     "url": "https://enrichley.io"
   },
   "homepage": "https://docs.enrichley.io",
+  "privacyPolicyUrl": "https://enrichley.com/privacy-policy",
   "repository": "https://github.com/getEnrichley/enrichley-mcp-plugin",
   "license": "MIT",
+  "icon": "./assets/enrichley.png",
   "keywords": ["mcp", "leads", "b2b", "enrichment", "email", "sales", "prospecting"],
   "mcpServers": "./.mcp.json"
 }
