@@ -10,6 +10,14 @@ This ledger records only public package and compatibility facts. Infrastructure 
 4. Do not record credentials, user or account identifiers, infrastructure topology, private repository names, deployment identifiers, or non-public source revisions.
 5. A host is marked verified only after a fresh conversation loads exactly one production Enrichley connector and the expected skill version.
 
+## 0.1.16 — Operating rules in tool descriptions
+
+Status: **local package candidate; fresh host verification pending**.
+
+- Updates `skills/using-enrichley/SKILL.md`: retry and status-check rules are taken from the relevant tool descriptions; the usage guide remains an optional reference that need not be read first. Adds the general rate-limit wait (stated retry or reset time, or at least one minute), no retry on `SUPPORT_REQUIRED` (nothing was charged), reconnect-versus-wait guidance for sign-in and authorization errors, and that a failed account status read is not a zero balance. `PEOPLE_SEARCH_RUN_NOT_SEARCHABLE` (start a new preview submission; same filters are fine) is now separated from `PEOPLE_SEARCH_QUERY_REJECTED` (change the filters).
+- No tool, endpoint, schema, billing, or authentication change. Public contract: `1.2.0`, schema version `1`, 29 tools.
+- Hosts targeted: Claude, ChatGPT, and Codex. Fresh host verification is pending.
+
 ## 0.1.15 — Directory review wording and manifest listing fields
 
 Status: **local package candidate; fresh host verification pending**.

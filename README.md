@@ -77,6 +77,8 @@ https://mcp.enrichley.io/mcp
 
 ## Release status
 
+Version `0.1.16` updates the `using-enrichley` skill: retry and status-check rules now come from the relevant tool descriptions rather than the usage guide, which stays an optional reference; it adds rate-limit waits, the no-retry rule for `SUPPORT_REQUIRED`, reconnect-versus-wait guidance, and separates an unresumable People Search preview submission from a rejected query. No tool, schema, or runtime behavior changed.
+
 Version `0.1.15` restores the `icon` and `privacyPolicyUrl` fields in the Claude plugin manifest and updates the `using-enrichley` skill: quote objects are passed unchanged and their raw signed values need not be shown, the usage guide is an optional reference, and result downloads are presented as a command for the customer to run in their own terminal.
 
 Version `0.1.14` removes the directory-listing `icon` and `privacyPolicyUrl` fields from the Claude plugin manifest; the directory listing provides them. No skill, tool, or runtime behavior changed.
