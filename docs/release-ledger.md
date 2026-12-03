@@ -10,6 +10,15 @@ This ledger records only public package and compatibility facts. Infrastructure 
 4. Do not record credentials, user or account identifiers, infrastructure topology, private repository names, deployment identifiers, or non-public source revisions.
 5. A host is marked verified only after a fresh conversation loads exactly one production Enrichley connector and the expected skill version.
 
+## 0.1.17 — Data handling disclosure and icon location
+
+Status: **local package candidate; fresh host verification pending**.
+
+- Adds a Data handling section to `README.md`: People Search and Email Finder data sources, the GDPR/UK GDPR legal basis and CCPA/CPRA opt-out, and how a listed person asks for removal (`enrichley.com/data-removal` or `privacy@enrichley.com`).
+- Moves the icon from `assets/enrichley.png` to `.claude-plugin/icon.png`; the Claude `icon` and OpenAI `logo` and `composerIcon` fields point to the new path. The image is unchanged.
+- No skill, tool, endpoint, schema, billing, or authentication change. Public contract: `1.2.0`, schema version `1`, 29 tools.
+- Hosts targeted: Claude, ChatGPT, and Codex. Fresh host verification is pending.
+
 ## 0.1.16 — Operating rules in tool descriptions
 
 Status: **local package candidate; fresh host verification pending**.

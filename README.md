@@ -4,6 +4,14 @@ Use [Enrichley](https://enrichley.io) from ChatGPT, Codex, Claude, and other AI 
 
 This repository contains no server code. It packages the connection settings and agent skills for Enrichley's hosted MCP server at `https://mcp.enrichley.io/mcp`.
 
+## Data handling
+
+People Search returns named people's business contact details (name, job title, employer and company domain, general work location, and professional profile URL). Enrichley retrieves this data live, on each request, from third-party B2B data partners and publicly available sources such as company websites, business registries, corporate filings, and professional profiles. Enrichley does not keep its own database of people; results are stored only in the requesting customer's account. Email Finder derives a likely work email address from a person's name and company domain using common corporate address patterns, then checks that the address can receive mail.
+
+Legal basis: Enrichley processes this professional, business-context data under legitimate interests (GDPR Art. 6(1)(f) and UK GDPR), balanced against the rights of the people concerned. Under the CCPA/CPRA and similar US state laws, people can opt out of the sale or sharing of their personal information.
+
+Opt-out and removal: anyone can ask whether Enrichley holds their data, request deletion, or opt out at [enrichley.com/data-removal](https://enrichley.com/data-removal) or by emailing [privacy@enrichley.com](mailto:privacy@enrichley.com). Opted-out people are added to a suppression list so they are not returned in future results. Full details: [privacy policy](https://enrichley.com/privacy-policy).
+
 ## Install
 
 ### Claude Code
@@ -69,13 +77,15 @@ https://mcp.enrichley.io/mcp
 | `.codex-plugin/plugin.json` | Universal ChatGPT and Codex plugin manifest |
 | `.app.json` | Maps the universal plugin to Enrichley's registered production MCP app |
 | `.mcp.json` | MCP server connection bundled by the plugin |
-| `assets/` | OpenAI public-directory logo and composer icon |
+| `.claude-plugin/icon.png` | Plugin icon, also used as the OpenAI public-directory logo and composer icon |
 | `server.json` | MCP registry manifest |
 | `skills/using-enrichley/` | Agent skill: the preview, quote, run, and download workflow |
 | `docs/release-ledger.md` | Public plugin release and compatibility record |
 | `docs/public-repository-policy.md` | Public-boundary, publisher-identity, and disclosure rules |
 
 ## Release status
+
+Version `0.1.17` adds a Data handling section to this README (data sources, legal basis, and how a listed person opts out or is removed) and moves the plugin icon to `.claude-plugin/icon.png`, updating the Claude and OpenAI manifests to that path. No skill, tool, or runtime behavior changed.
 
 Version `0.1.16` updates the `using-enrichley` skill: retry and status-check rules now come from the relevant tool descriptions rather than the usage guide, which stays an optional reference; it adds rate-limit waits, the no-retry rule for `SUPPORT_REQUIRED`, reconnect-versus-wait guidance, and separates an unresumable People Search preview submission from a rejected query. No tool, schema, or runtime behavior changed.
 

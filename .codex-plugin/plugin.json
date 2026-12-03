@@ -1,6 +1,6 @@
 {
   "name": "enrichley",
-  "version": "0.1.16",
+  "version": "0.1.17",
   "description": "Use Business Context and find or enrich B2B leads with People Search, Company Lookalike, Email Finder, and Email Validation.",
   "author": {
     "name": "Enrichley",
@@ -36,7 +36,7 @@
       "Check my Enrichley jobs and download completed results"
     ],
     "brandColor": "#008A57",
-    "composerIcon": "./assets/enrichley.png",
-    "logo": "./assets/enrichley.png"
+    "composerIcon": "./.claude-plugin/icon.png",
+    "logo": "./.claude-plugin/icon.png"
   }
 }
